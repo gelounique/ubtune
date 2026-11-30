@@ -1,0 +1,164 @@
+/* UNIQUEBABY · Subdomain-Unify 11/2026 – identisch zur Hauptseite uniquebaby.de
+   Schwarz/Weiß-UI, Instrument Sans überall, Blackletter nur als Initiale, kein Glitch, Difference-Hover,
+   Ring der App hinter der Seite. Wird als LETZTES Stylesheet geladen. */
+@font-face{font-family:"UnifrakturMaguntia";font-style:normal;font-weight:400;font-display:swap;src:url(unifrakturmaguntia-latin.woff2) format("woff2")}
+:root{--ubx-ink:#050506;--ubx-fg:#f4f4f6;--ubx-g:#0f0f12;--ubx-soft:rgba(244,244,246,.62);--ubx-line:rgba(255,255,255,.09);--ubx-out:cubic-bezier(.2,.7,.1,1);
+  --mono:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;--font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;--bg:#050506}
+html{font-stretch:100%;scroll-padding-top:80px}
+body{background:#050506;color:#f4f4f6;font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+/* EINE Schrift – auch Labels, Zahlen, Code-Labels */
+body *:not(canvas):not(svg):not(svg *):not(.bl){font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+code,kbd{font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:.95em}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;font-stretch:100%;text-wrap:balance}
+h1{letter-spacing:-.055em;line-height:.95}
+h2{line-height:.97}
+b,strong{font-weight:600}
+.bl{font-family:"UnifrakturMaguntia","Old English Text MT",serif!important;font-weight:400}
+h1 .bl{font-size:1.1em;line-height:.8}
+::selection{background:#f4f4f6;color:#050506}
+:focus-visible{outline:2px solid #f4f4f6!important;outline-offset:3px}
+/* Hero-Headline: ein klarer Look */
+h1{font-size:clamp(42px,4.9vw,74px)!important}
+.sec>.wrap h2,.sec h2,main h2{font-size:clamp(36px,5.4vw,76px);letter-spacing:-.05em}
+.sec h2.small,.panel h2,.cr h2{font-size:clamp(28px,3.4vw,44px)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ubx-soft);font-weight:400}
+/* Labels / Eyebrows: Medium 14 px, normale Schreibweise */
+.eyebrow,.tag,.ver,.beta-note,.ld-pc,.stats span,.mq-track span,.kv span,.lbl,.pills span,.fcats button em,.dlbtn small,.dlbtn .me,.step .n,.cmp-lbl,.chip-lbl,.form label,.legal,.mod .num,.shot-tabs button,.anno b,.sw-menu i,.mono,.dim{
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif!important;text-transform:none!important;letter-spacing:-.005em!important}
+.eyebrow{font-size:14px!important;font-weight:500!important;line-height:1.2;color:var(--ubx-soft)!important}
+.eyebrow .ver{font-size:inherit!important}
+.beta-note{font-size:14px!important;font-weight:500}
+.stats span,.kv span,.mono.dim,.dlbtn small{font-size:13px!important;font-weight:500!important}
+.ld-pc{font-size:11px!important;font-weight:600!important}
+
+/* ---------- Header wie uniquebaby.de ---------- */
+.gh{position:fixed;top:0;left:0;right:0;z-index:2147482500;padding-top:env(safe-area-inset-top,0px);background:rgba(5,5,6,.5);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.07);-webkit-font-smoothing:antialiased}
+.gh-in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:20px;height:58px}
+.gh-l{display:flex;align-items:center;gap:14px;min-width:0}
+.gh-logo{display:block;flex:none;border-radius:6px}
+.gh-logo img{display:block;width:auto}
+.gh-logo .w{height:17px}.gh-logo .m{height:24px;display:none}
+.gh-prod{display:flex;align-items:center;gap:14px;color:#f4f4f6;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.04em;white-space:nowrap}
+.gh-prod::before{content:"";width:1px;height:18px;background:rgba(255,255,255,.22)}
+.gh-prod .t{font-size:11px;font-weight:600;letter-spacing:.01em;padding:4px 7px;border-radius:6px;background:rgba(244,244,246,.16);line-height:1}
+.gh-r{display:flex;align-items:center;gap:26px}
+.gh-nav{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+.gh-nav a{position:relative;color:#9a9aa3;text-decoration:none;transition:color .2s;white-space:nowrap}
+.gh-nav a:hover{color:#f4f4f6}
+.gh .btn.sm{height:38px;padding:0 17px;font-size:14px}
+.gh-menu{display:none;align-items:center;gap:9px;height:36px;padding:0 15px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f4f4f6;font:600 13px/1 "Instrument Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gh-menu i{position:relative;display:block;width:15px;height:9px}
+.gh-menu i::before,.gh-menu i::after{content:"";position:absolute;left:0;right:0;height:1.6px;border-radius:2px;background:currentColor;transition:transform .25s,top .25s}
+.gh-menu i::before{top:0}.gh-menu i::after{top:7.4px}
+.gh.open .gh-menu i::before{top:3.7px;transform:rotate(45deg)}.gh.open .gh-menu i::after{top:3.7px;transform:rotate(-45deg)}
+@media (max-width:980px){.gh-nav{gap:18px}.gh-r{gap:16px}}
+@media (max-width:860px){
+  .gh-menu{display:inline-flex}
+  .gh-r{position:static}
+  .gh-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(20px,env(safe-area-inset-right,0px)) 22px;background:#050506;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .gh.open .gh-nav{display:flex}
+  .gh-nav li{border-bottom:1px solid rgba(255,255,255,.07)}
+  .gh-nav a{display:flex;align-items:center;min-height:58px;font-size:24px;font-weight:600;letter-spacing:-.02em;color:#f4f4f6}
+  .gh .btn.sm{display:none}
+}
+@media (max-width:620px){.gh-logo .w{display:none}.gh-logo .m{display:block}}
+
+/* ---------- Buttons: weiße Rechtecke, 13 px, Difference-Hover ---------- */
+.btn,.dlbtn,.lx-try,.ubx-send{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:13px!important;font-weight:600!important;font-size:16px!important;letter-spacing:-.01em!important;text-decoration:none;border:0!important;cursor:pointer;white-space:nowrap;text-transform:none!important;transition:background .2s,color .2s,box-shadow .2s}
+.btn,.btn.primary,.btn.try,.btn.pri,.dlbtn,.ubx-send{background:#f4f4f6!important;color:#050506!important;box-shadow:none!important;background-image:none!important;animation:none!important}
+.btn::before,.btn::after{background-image:none!important}
+.btn.ghost{background:transparent!important;color:#f4f4f6!important;box-shadow:inset 0 0 0 1px rgba(244,244,246,.28)!important}
+.btn.sm{height:42px;padding:0 18px;font-size:14px!important}
+.btn.wide{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover,.dlbtn:hover{transform:none}
+.dlbtn{height:auto;min-height:60px;padding:14px 24px;justify-content:space-between;text-align:left;width:100%;white-space:normal}
+.dlbtn small{display:block;color:rgba(5,5,6,.55)!important}
+.hx{position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--d,0px);height:var(--d,0px);border-radius:50%;background:#fff;mix-blend-mode:difference;transform:translate(-50%,-50%) scale(0);transition:transform .55s var(--ubx-out);pointer-events:none;z-index:3}
+.hx-on>.hx{transform:translate(-50%,-50%) scale(1)}
+.mag{transition:transform .5s var(--ubx-out)}
+.tl{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ubx-out),color .2s}
+.tl:hover{background-size:0 1.5px;background-position:100% 100%}
+.btn[aria-disabled=true],.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- Footer: Logo + © 2026 ---------- */
+.ft{border-top:1px solid rgba(255,255,255,.09);padding:30px max(20px,env(safe-area-inset-left,0px)) calc(30px + env(safe-area-inset-bottom,0px));color:rgba(244,244,246,.62);font-size:13px;margin-top:0;background:transparent}
+.ft .wrap,.ft-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:0}
+.ft-l{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ft img{height:12px;width:auto;display:block;opacity:.9}
+.ft nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft a{text-decoration:none;color:inherit}.ft a:hover{color:#f4f4f6}
+
+/* ---------- Grain + Cursor wie auf der Hauptseite ---------- */
+.ub-grain{position:fixed;inset:-50%;z-index:2147482000;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:ubg 1s steps(4) infinite}
+@keyframes ubg{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.ubc{position:fixed;left:0;top:0;z-index:2147483100;pointer-events:none;mix-blend-mode:difference;display:none}
+.has-ubc .ubc{display:block}
+.ubc i{position:absolute;border-radius:50%}
+.ubc .d{width:6px;height:6px;margin:-3px;background:#fff;transition:opacity .2s}
+.ubc .r{width:34px;height:34px;margin:-17px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);transition:width .35s var(--ubx-out),height .35s var(--ubx-out),margin .35s var(--ubx-out),background .35s,opacity .25s}
+.ubc.link .r{width:64px;height:64px;margin:-32px;background:#fff}.ubc.link .d{opacity:0}.ubc.btn-h .r{opacity:0}
+@media (prefers-reduced-motion:reduce){.ub-grain{animation:none}.hx{transition:none}}
+
+/* ---------- Beta-anfragen-Dialog ---------- */
+.ubx-lock{overflow:hidden}
+.ubx-modal{position:fixed;inset:0;z-index:2147483200;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.ubx-modal.on{opacity:1}
+.ubx-modal[hidden]{display:none}
+.ubx-bd{position:absolute;inset:0;background:rgba(5,5,6,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ubx-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;gap:14px;padding:30px;border-radius:22px;background:linear-gradient(180deg,#121216,#0d0d10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 90px rgba(0,0,0,.6);color:#f4f4f6;transform:translateY(14px) scale(.985);transition:transform .35s var(--ubx-out);cursor:auto}
+.ubx-modal.on .ubx-card{transform:none}
+.ubx-card h2{font-size:clamp(30px,4.4vw,40px)!important;margin:0}
+.ubx-eb{margin:0;font-size:14px;font-weight:500;color:rgba(244,244,246,.62)}
+.ubx-sub{margin:-4px 0 4px;color:rgba(244,244,246,.62);font-size:16px}
+.ubx-card label{display:grid;gap:7px;font-size:14px;font-weight:500;color:rgba(244,244,246,.7)}
+.ubx-card label em{font-style:normal}.ubx-card label span{color:rgba(244,244,246,.4)}
+.ubx-card input,.ubx-card select,.ubx-card textarea{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0a0a0c;color:#f4f4f6;font:400 16px/1.2 "Instrument Sans",sans-serif!important;outline:none;transition:border-color .2s;box-sizing:border-box}
+.ubx-card textarea{height:auto;padding:12px 14px;resize:vertical;line-height:1.45}
+.ubx-card input:focus,.ubx-card select:focus,.ubx-card textarea:focus{border-color:rgba(244,244,246,.55)}
+.ubx-card .bad{border-color:#ff6b6b}
+.ubx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.ubx-row{grid-template-columns:1fr}}
+.ubx-hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;opacity:0}
+.ubx-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f4f4f6;font-size:22px;line-height:1;cursor:pointer}
+.ubx-x:hover{background:rgba(255,255,255,.16)}
+.ubx-send{width:100%;margin-top:4px}
+.ubx-send:disabled{opacity:.6;cursor:default}
+.ubx-fine{margin:0;font-size:12.5px;line-height:1.5;color:rgba(244,244,246,.45)}
+.ubx-msg{display:none;font-size:15px;color:#f4f4f6}.ubx-msg.show{display:block}.ubx-msg.err{color:#ff9b9b}
+.ubx-card.sent label,.ubx-card.sent .ubx-row,.ubx-card.sent .ubx-fine,.ubx-card.sent .ubx-sub{display:none}
+.ubx-card.sent .ubx-send{display:none}
+
+/* ---------- Ring-Prinzip: der Ring der App schwebt fest hinter der Seite (wie im Lab) ---------- */
+.ubx-ring{position:fixed;left:68%;top:52%;width:min(900px,110vw,86vh);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;opacity:.55;contain:layout paint}
+.ubx-ring img{position:absolute;inset:0;width:100%;height:100%;animation:ubxrot 48s linear infinite}
+.ubx-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 56%,rgba(138,43,255,.5) 80%,transparent 96%);filter:blur(56px);opacity:.35}
+@keyframes ubxrot{to{transform:rotate(360deg)}}
+@media (max-width:860px){.ubx-ring{left:50%;top:38%;opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ubx-ring img{animation:none}}
+.ubx-flow main{position:relative;z-index:1}
+
+/* ---------- Letzte Reste vereinheitlichen: Try-Button, Punkte, Akzente ---------- */
+.try,.btn.ring,.btn.pinkring{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:54px!important;padding:0 26px!important;border-radius:13px!important;background:#f4f4f6!important;color:#050506!important;font:600 16px/1 "Instrument Sans",sans-serif!important;letter-spacing:-.01em!important;box-shadow:none!important;border:0!important;text-decoration:none}
+.btn.ring.sm,.btn.pinkring.sm{height:42px!important}
+.try-ring,.try::after,.btn.ring .rg,.btn.pinkring .rg,.btn.ring::before,.btn.ring::after,.btn.pinkring::before,.btn.pinkring::after{display:none!important}
+.try:hover,.btn.ring:hover{transform:none!important}
+.try svg{width:18px;height:18px}
+.try-in{display:flex;align-items:center;gap:10px}
+.dot,.eyebrow .dot,.beta-note .dot{background:#f4f4f6!important;box-shadow:none!important;animation:none!important}
+.beta-note b,.beta-note span b{letter-spacing:-.005em!important;font-weight:600}
+.tag{background:rgba(244,244,246,.16)!important;color:#f4f4f6!important;border-radius:6px!important;font-size:11px!important;font-weight:600!important;padding:4px 7px!important;letter-spacing:.01em!important}
+
+/* flow: Hero-Hintergrund durchlässig, damit der Ring der App durchscheint */
+.ubx-flow .ubx-ring{opacity:.85;left:66%;top:50%}
+.ubx-flow .h-bg{opacity:.38}
+.ubx-flow .h-orb{opacity:.55}
+.ubx-flow .ft--flow{border-top:1px solid rgba(255,255,255,.09);padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));margin-top:70px}
+.ubx-flow .ft--flow .wrap{padding:0;max-width:none}
+
+/* Unterseiten mit eigenem nav/footer-Styling (z. B. UBGrade-Anleitung) */
+.gh nav{position:static!important;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;height:auto!important;z-index:auto!important}
+.eb{font-family:"Instrument Sans",sans-serif!important;font-size:14px!important;font-weight:500!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ubx-soft)!important}
+body{padding-top:0}
+@media print{.gh,.ub-grain,.ubc,.ubx-modal{display:none!important}}
+.btn.o{background:transparent!important;color:#f4f4f6!important;box-shadow:inset 0 0 0 1px rgba(244,244,246,.28)!important}
