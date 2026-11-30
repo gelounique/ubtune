@@ -1,4 +1,4 @@
-/* UNIQUEBABY Redesign 11/2026: Difference-Hover auf Buttons (folgt der Maus) + magnetischer Zug, Cursor, Grain. */
+/* UNIQUEBABY Redesign 11/2026: Difference-Hover auf Buttons (startet an der Eintrittsstelle der Maus, kein magnetischer Zug), Cursor, Grain. */
 (function(){
   'use strict';
   var SEL='.btn,.dl,.dlbtn,.lx-try,.soc a,.snd,.gh-menu,.hero-down,.ubx-send';
