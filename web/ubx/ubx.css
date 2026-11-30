@@ -129,6 +129,21 @@ h1{font-size:clamp(42px,4.9vw,74px)!important}
 .ubx-card.sent label,.ubx-card.sent .ubx-row,.ubx-card.sent .ubx-fine,.ubx-card.sent .ubx-sub{display:none}
 .ubx-card.sent .ubx-send{display:none}
 
+/* ---------- Beta-Glow: animierte Umrandung in den Programmfarben ---------- */
+@property --ubx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ubxSpin{to{--ubx-a:360deg}}
+.ubx-glow{--gl:conic-gradient(from var(--ubx-a),#fff,#fff);position:relative;display:inline-flex;isolation:isolate;border-radius:15px;vertical-align:middle;margin:5px}
+.ubx-glow::before,.ubx-glow::after{content:'';position:absolute;pointer-events:none;border-radius:20px}
+.ubx-glow::before{inset:-5px;padding:3px;background:var(--gl);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ubxSpin 3.5s linear infinite;z-index:-1}
+.ubx-glow::after{inset:-4px;background:var(--gl);filter:blur(14px);opacity:.38;animation:ubxSpin 3.5s linear infinite;z-index:-2}
+.ubx-glow[data-gl=grade]{--gl:conic-gradient(from var(--ubx-a),#ff3b3b,#ffb03b,#fff23b,#5dff3b,#3bffd8,#3b9dff,#8a3bff,#ff3bd0,#ff3b3b)}
+.ubx-glow[data-gl=tune]{--gl:conic-gradient(from var(--ubx-a),#a855f7,#3b82f6,#7dd3fc,#3b82f6,#a855f7)}
+.ubx-glow[data-gl=master]{--gl:conic-gradient(from var(--ubx-a),#81d8d0,#d6fffa,#81d8d0,#3fa89f,#81d8d0)}
+.ubx-glow[data-gl=open]{--gl:conic-gradient(from var(--ubx-a),rgba(255,182,213,0) 0deg,#ffb6d5 300deg,#fff 340deg,#ffb6d5 360deg)}
+.ubx-glow[data-gl=flow]{--gl:conic-gradient(from var(--ubx-a),#3a1cff,#8a2bff,#ff3ec8,#8a2bff,#3a1cff)}
+.gh .ubx-glow{margin:4px}.gh .ubx-glow::before{inset:-4px;padding:2px}
+@media (prefers-reduced-motion:reduce){.ubx-glow::before,.ubx-glow::after{animation:none}}
+
 /* ---------- Ring-Prinzip: der Ring der App schwebt fest hinter der Seite (wie im Lab) ---------- */
 .ubx-ring{position:fixed;left:68%;top:52%;width:min(900px,110vw,86vh);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;opacity:.55;contain:layout paint}
 .ubx-ring img{position:absolute;inset:0;width:100%;height:100%;animation:ubxrot 48s linear infinite}
@@ -139,11 +154,11 @@ h1{font-size:clamp(42px,4.9vw,74px)!important}
 .ubx-flow main{position:relative;z-index:1}
 
 /* ---------- Letzte Reste vereinheitlichen: Try-Button, Punkte, Akzente ---------- */
-.try,.btn.ring,.btn.pinkring{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:54px!important;padding:0 26px!important;border-radius:13px!important;background:#f4f4f6!important;color:#050506!important;font:600 16px/1 "Instrument Sans",sans-serif!important;letter-spacing:-.01em!important;box-shadow:none!important;border:0!important;text-decoration:none}
+a.try,button.try,.btn.ring,.btn.pinkring{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:54px!important;padding:0 26px!important;border-radius:13px!important;background:#f4f4f6!important;color:#050506!important;font:600 16px/1 "Instrument Sans",sans-serif!important;letter-spacing:-.01em!important;box-shadow:none!important;border:0!important;text-decoration:none}
 .btn.ring.sm,.btn.pinkring.sm{height:42px!important}
-.try-ring,.try::after,.btn.ring .rg,.btn.pinkring .rg,.btn.ring::before,.btn.ring::after,.btn.pinkring::before,.btn.pinkring::after{display:none!important}
-.try:hover,.btn.ring:hover{transform:none!important}
-.try svg{width:18px;height:18px}
+.try-ring,a.try::after,button.try::after,.btn.ring .rg,.btn.pinkring .rg,.btn.ring::before,.btn.ring::after,.btn.pinkring::before,.btn.pinkring::after{display:none!important}
+a.try:hover,button.try:hover,.btn.ring:hover{transform:none!important}
+a.try svg,button.try svg{width:18px;height:18px}
 .try-in{display:flex;align-items:center;gap:10px}
 .dot,.eyebrow .dot,.beta-note .dot{background:#f4f4f6!important;box-shadow:none!important;animation:none!important}
 .beta-note b,.beta-note span b{letter-spacing:-.005em!important;font-weight:600}

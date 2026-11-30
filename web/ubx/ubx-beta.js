@@ -55,5 +55,12 @@
     e.preventDefault(); open(t.getAttribute('data-app'),t.getAttribute('data-os'));
   });
   if(location.hash==='#beta-anfragen')addEventListener('load',function(){open()});
+  function theme(a){a=(a||'').toLowerCase();var h=location.hostname;
+    if(/grade/.test(a))return'grade';if(/tune/.test(a))return'tune';if(/master/.test(a))return'master';if(/open/.test(a))return'open';if(/flow/.test(a))return'flow';
+    return /ubgrade/.test(h)?'grade':/ubtune/.test(h)?'tune':/ubmaster/.test(h)?'master':/ubopen/.test(h)?'open':/flow/.test(h)?'flow':'grade'}
+  function glow(){[].slice.call(document.querySelectorAll('.ubx-beta')).forEach(function(b){
+    var p=b.parentNode;if(!p||(p.classList&&p.classList.contains('ubx-glow')))return;
+    var w=document.createElement('span');w.className='ubx-glow';w.setAttribute('data-gl',theme(b.getAttribute('data-app')));p.insertBefore(w,b);w.appendChild(b)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',glow);else glow();
   window.ubxBeta=open;
 })();
