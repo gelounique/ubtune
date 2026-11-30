@@ -78,8 +78,7 @@ h1{font-size:clamp(42px,4.9vw,74px)!important}
 .hx-on>.hx{transform:translate(-50%,-50%) scale(1)}
 .hx{transform:translate(-50%,-50%) scale(0)!important}.hx-on>.hx{transform:translate(-50%,-50%) scale(1)!important}
 .mag{transition:transform .5s var(--ubx-out)}
-.tl{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ubx-out),color .2s}
-.tl:hover{background-size:0 1.5px;background-position:100% 100%}
+.tl{text-decoration:none}
 .btn[aria-disabled=true],.btn:disabled{opacity:.4;cursor:not-allowed}
 
 /* ---------- Footer: Logo + © 2026 ---------- */
@@ -206,3 +205,37 @@ html .ubx-glow:hover>.ubx-beta.ubx-beta svg{transform:scale(1.12)}
 .ubx-glow{transition:transform .18s ease}
 .ubx-glow:active{transform:scale(.975)}
 @media (prefers-reduced-motion:reduce){html .ubx-glow:hover>.ubx-beta.ubx-beta::after{transition:none}}
+
+/* ---------- Links: nie unterstrichen – Hover/Fokus/aktuell = nur ein ganz leichter Glow ---------- */
+a,a:hover,a:focus,a:active,a:visited,.tl,.tl:hover,.nav .tl,.nav .tl:hover{text-decoration:none!important}
+.tl,.nav .tl,.tl:hover,.nav .tl:hover{background:none!important;background-image:none!important;padding-bottom:0!important}
+.gh-nav a,.ft a,.tl,p a:not(.btn),li a:not(.btn),dd a,td a,.gh-prod,.ubx-next a{transition:color .25s,text-shadow .25s}
+.gh-nav a:hover,.gh-nav a:focus-visible,.gh-nav a[aria-current],.ft a:hover,.ft a:focus-visible,.tl:hover,.tl:focus-visible,p a:not(.btn):hover,p a:not(.btn):focus-visible,li a:not(.btn):hover,li a:not(.btn):focus-visible,dd a:hover,td a:hover,.gh-prod:hover,.gh-prod:focus-visible{color:#f4f4f6;text-shadow:0 0 14px rgba(244,244,246,.42),0 0 3px rgba(244,244,246,.18)}
+.gh-nav a[aria-current]{color:#f4f4f6}
+.gh-nav a[aria-current]::after,.gh-nav a:hover::after{display:none!important}
+@media (max-width:860px){.gh-nav a[aria-current]{text-shadow:0 0 18px rgba(244,244,246,.38)}}
+
+/* ---------- Header: 5 Programme + UB Lab ---------- */
+@media (max-width:1240px){.gh-nav{gap:18px}.gh-r{gap:18px}.gh-prod::before,.gh-prod{display:none}}
+@media (max-width:860px){.gh-prod{display:flex}.gh-prod::before{display:block}}
+
+/* ---------- Nächstes Kapitel (einheitlich auf allen Programmseiten) ---------- */
+.ubx-next{position:relative;z-index:1;padding:clamp(70px,12vw,150px) max(20px,env(safe-area-inset-left,0px));text-align:center}
+.ubx-next a{display:inline-flex;flex-direction:column;align-items:center;gap:14px;color:#f4f4f6;text-decoration:none}
+.ubx-next-k{font-size:14px;font-weight:500;color:var(--ubx-soft,#9a9aa3);letter-spacing:-.005em}
+.ubx-next-t{font-size:clamp(44px,9vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.ubx-next-t i{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ubx-next a:hover .ubx-next-t i,.ubx-next a:focus-visible .ubx-next-t i{transform:translateX(.14em)}
+.ubx-next a:hover .ubx-next-t,.ubx-next a:focus-visible .ubx-next-t{text-shadow:0 0 34px rgba(244,244,246,.28)}
+.ubx-ring~main,.ubx-ring~footer{position:relative;z-index:1}
+
+/* ---------- Fester Hintergrund-Ring auch auf UBTune (violett-blau) und UBMaster (tiffany Balken) ---------- */
+.ubx-ring--tune,.ubx-ring--master{opacity:calc(.62*var(--ubx-ro,1));transition:opacity .7s ease,filter .7s ease;left:62%;top:52%}
+.ubx-ring--tune::before,.ubx-ring--master::before{filter:blur(70px);opacity:.5}
+.ubx-ring--tune::after,.ubx-ring--master::after{content:"";position:absolute;inset:0;border-radius:50%;animation:ubxrot 70s linear infinite}
+.ubx-ring--tune::before{background:radial-gradient(closest-side,transparent 58%,rgba(120,70,255,.55) 80%,transparent 97%)}
+.ubx-ring--tune::after{background:conic-gradient(from 0deg,#8a2bff,#3a6bff,#c050ff,#5c7bff,#8a2bff);-webkit-mask:radial-gradient(closest-side,transparent 69%,#000 70.5%,#000 76%,transparent 77.5%);mask:radial-gradient(closest-side,transparent 69%,#000 70.5%,#000 76%,transparent 77.5%)}
+.ubx-ring--master::before{background:radial-gradient(closest-side,transparent 58%,rgba(46,224,208,.45) 80%,transparent 97%)}
+.ubx-ring--master::after{background:repeating-conic-gradient(from 0deg,#2fe0d0 0 .9deg,transparent .9deg 4.5deg);-webkit-mask:radial-gradient(closest-side,transparent 68%,#000 69%,#000 78%,transparent 79%);mask:radial-gradient(closest-side,transparent 68%,#000 69%,#000 78%,transparent 79%)}
+@media (max-width:860px){.ubx-ring--tune,.ubx-ring--master{left:50%;top:40%;opacity:calc(.45*var(--ubx-ro,1))}}
+@media (prefers-reduced-motion:reduce){.ubx-ring--tune::after,.ubx-ring--master::after{animation:none}}

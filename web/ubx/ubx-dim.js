@@ -1,7 +1,7 @@
 /* UNIQUEBABY · Hintergrund-Ringe je nach sichtbarer Textmenge leicht abdunkeln + minimal blurren */
 (function(){
   'use strict';
-  var root=document.documentElement,last='',busy=0;
+  var root=document.documentElement,last='',busy=0,lo=-1,ring=!!document.querySelector('.ubx-ring--tune,.ubx-ring--master');
   var SKIP='.gh,header,footer,nav,.ubx-modal,#ld,.loader,.picker,.bgs,.bgring,.ubx-ring';
   function measure(){
     busy=0;
@@ -16,8 +16,9 @@
     d=Math.round(d*8)/8;
     var f=d<.06?'none':'blur('+(d*3.2).toFixed(2)+'px) brightness('+(1-d*.5).toFixed(2)+')';
     if(f!==last){last=f;root.style.setProperty('--ubx-f',f)}
+    if(ring){var o=Math.max(0,Math.min(1,(scrollY-.35*vh)/(.5*vh)));o=Math.round(o*20)/20;if(o!==lo){lo=o;root.style.setProperty('--ubx-ro',o)}}
   }
-  function q(){if(!busy){busy=1;setTimeout(measure,90)}}
+  function q(){if(!busy){busy=1;setTimeout(measure,ring?30:90)}}
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);
   document.addEventListener('DOMContentLoaded',q);setTimeout(q,1200);setTimeout(q,3500);
 })();
