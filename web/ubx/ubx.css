@@ -269,3 +269,6 @@ a,a:hover,a:focus,a:active,a:visited,.tl,.tl:hover,.nav .tl,.nav .tl:hover{text-
 .ubx-flow .ubx-ring .fq{animation:ubxPulse 3.4s ease-in-out infinite}
 @keyframes ubxPulse{0%,100%{opacity:.95;filter:drop-shadow(0 0 0 rgba(200,170,255,0))}50%{opacity:1;filter:drop-shadow(0 0 12px rgba(200,170,255,.9))}}
 @media (prefers-reduced-motion:reduce){.ubx-flow .ubx-ring svg *{animation:none!important}}
+
+/* ---------- Keine harten Kanten: Hero-Hintergründe laufen unten weich aus (kein Abschneiden durch overflow:hidden) ---------- */
+.ubx-flow .h-bg,.ubx-flow .h-orb{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 90%);mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 90%)}
