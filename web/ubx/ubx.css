@@ -129,19 +129,22 @@ h1{font-size:clamp(42px,4.9vw,74px)!important}
 .ubx-card.sent label,.ubx-card.sent .ubx-row,.ubx-card.sent .ubx-fine,.ubx-card.sent .ubx-sub{display:none}
 .ubx-card.sent .ubx-send{display:none}
 
-/* ---------- Beta-Glow: animierte Umrandung in den Programmfarben ---------- */
+/* ---------- Beta-Glow: dunkle getönte Glas-Füllung + Konturring in Programmfarben (Mitte aus altem & neuem Look) ---------- */
 @property --ubx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ubxSpin{to{--ubx-a:360deg}}
-.ubx-glow{--gl:conic-gradient(from var(--ubx-a),#fff,#fff);position:relative;display:inline-flex;isolation:isolate;border-radius:15px;vertical-align:middle;margin:5px}
-.ubx-glow::before,.ubx-glow::after{content:'';position:absolute;pointer-events:none;border-radius:20px}
-.ubx-glow::before{inset:-5px;padding:3px;background:var(--gl);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ubxSpin 3.5s linear infinite;z-index:-1}
-.ubx-glow::after{inset:-4px;background:var(--gl);filter:blur(14px);opacity:.38;animation:ubxSpin 3.5s linear infinite;z-index:-2}
-.ubx-glow[data-gl=grade]{--gl:conic-gradient(from var(--ubx-a),#ff3b3b,#ffb03b,#fff23b,#5dff3b,#3bffd8,#3b9dff,#8a3bff,#ff3bd0,#ff3b3b)}
-.ubx-glow[data-gl=tune]{--gl:conic-gradient(from var(--ubx-a),#a855f7,#3b82f6,#7dd3fc,#3b82f6,#a855f7)}
-.ubx-glow[data-gl=master]{--gl:conic-gradient(from var(--ubx-a),#81d8d0,#d6fffa,#81d8d0,#3fa89f,#81d8d0)}
-.ubx-glow[data-gl=open]{--gl:conic-gradient(from var(--ubx-a),rgba(255,182,213,0) 0deg,#ffb6d5 300deg,#fff 340deg,#ffb6d5 360deg)}
-.ubx-glow[data-gl=flow]{--gl:conic-gradient(from var(--ubx-a),#3a1cff,#8a2bff,#ff3ec8,#8a2bff,#3a1cff)}
-.gh .ubx-glow{margin:4px}.gh .ubx-glow::before{inset:-4px;padding:2px}
+.ubx-glow{--gl:conic-gradient(from var(--ubx-a),#fff,#fff);--gf:linear-gradient(160deg,#26262c,#101013);position:relative;display:inline-flex;isolation:isolate;border-radius:13px;vertical-align:middle;margin:0;max-width:100%}
+.ubx-glow::before,.ubx-glow::after{content:'';position:absolute;pointer-events:none}
+.ubx-glow::before{inset:-5px;border-radius:18px;padding:2px;background:var(--gl);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ubxSpin 4s linear infinite;z-index:-1}
+.ubx-glow::after{inset:-2px;border-radius:15px;background:var(--gl);filter:blur(16px);opacity:.42;animation:ubxSpin 4s linear infinite;z-index:-2}
+html .ubx-glow>.ubx-beta.ubx-beta{background:var(--gf)!important;background-image:var(--gf)!important;color:#f4f4f6!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;font-weight:600!important}
+html .ubx-glow>.ubx-beta.ubx-beta:hover{border-color:rgba(255,255,255,.3)!important}
+html .ubx-glow>.ubx-beta.ubx-beta svg{color:#f4f4f6!important;fill:currentColor}
+.ubx-glow[data-gl=grade]{--gl:conic-gradient(from var(--ubx-a),#ff3b3b,#ffb03b,#fff23b,#5dff3b,#3bffd8,#3b9dff,#8a3bff,#ff3bd0,#ff3b3b);--gf:linear-gradient(160deg,#2a2036,#111116)}
+.ubx-glow[data-gl=tune]{--gl:conic-gradient(from var(--ubx-a),#a855f7,#3b82f6,#7dd3fc,#3b82f6,#a855f7);--gf:linear-gradient(160deg,#1f2550,#0f1226)}
+.ubx-glow[data-gl=master]{--gl:conic-gradient(from var(--ubx-a),#81d8d0,#d6fffa,#81d8d0,#3fa89f,#81d8d0);--gf:linear-gradient(160deg,#143734,#0b1816)}
+.ubx-glow[data-gl=open]{--gl:conic-gradient(from var(--ubx-a),rgba(255,182,213,.15) 0deg,#ffb6d5 300deg,#fff 340deg,#ffb6d5 360deg);--gf:linear-gradient(160deg,#3a202c,#150e12)}
+.ubx-glow[data-gl=flow]{--gl:conic-gradient(from var(--ubx-a),#3a1cff,#8a2bff,#ff3ec8,#8a2bff,#3a1cff);--gf:linear-gradient(160deg,#2c1466,#110a22)}
+.gh .ubx-glow::before{inset:-4px;border-radius:16px}
 @media (prefers-reduced-motion:reduce){.ubx-glow::before,.ubx-glow::after{animation:none}}
 
 /* ---------- Ring-Prinzip: der Ring der App schwebt fest hinter der Seite (wie im Lab) ---------- */
