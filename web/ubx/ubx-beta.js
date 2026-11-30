@@ -43,8 +43,8 @@
     var subject=T.subj+d.app, body=T.subj+d.app+'\nSystem: '+d.os+(d.msg?'\n\n'+d.msg:'')+'\n\n– '+d.name+' ('+d.email+')';
     var mailto='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     var btn=f.querySelector('.ubx-send'); btn.disabled=true; btn.textContent=T.sending;
-    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_replyto:d.email,Programm:d.app,Name:d.name,'E-Mail':d.email,System:d.os,Nachricht:d.msg||'–'})})
+    fetch('https://uniquebaby.de/api/submit.php',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'beta',program:d.app,system:d.os,name:d.name,email:d.email,message:d.msg,site:location.hostname,hp:f._honey.value})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok===true)return{json:function(){return Promise.resolve({success:true})}};throw 0}).catch(function(){return fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_replyto:d.email,Programm:d.app,Name:d.name,'E-Mail':d.email,System:d.os,Nachricht:d.msg||'–'})})})
     .then(function(r){return r.json()}).then(function(j){
       if(j&&(j.success===true||j.success==='true')){f.classList.add('sent');m.className='ubx-msg show';m.innerHTML=T.ok.replace('{app}',esc(d.app));btn.textContent=T.sent}
       else throw 0;
