@@ -21,4 +21,8 @@
   function q(){if(!busy){busy=1;setTimeout(measure,ring?30:90)}}
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);
   document.addEventListener('DOMContentLoaded',q);setTimeout(q,1200);setTimeout(q,3500);
+
+  /* UBMaster: LUFS-Anzeige im Hintergrund-Halo driftet leicht */
+  var bn=document.getElementById('bmNum');
+  if(bn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var lt=0;setInterval(function(){lt+=1;bn.textContent=(-14+Math.sin(lt*.7)*.5+Math.sin(lt*1.9)*.2).toFixed(1).replace('-','\u2212')},900)}
 })();

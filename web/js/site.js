@@ -32,6 +32,10 @@
   /* hero: orb + keys driven by a fake sung melody */
   const heroOrb = new Orb($('#heroOrb'), { n: small ? 900 : 1600, rFrac: 0.30 });
   const heroKeys = new Keys($('#heroKeys'));
+  /* fester Hintergrund-Orb (wie im UB Lab), nimmt dieselbe gesungene Melodie */
+  const bgOrbEl = $('#bgOrb'), bgOrb = bgOrbEl ? new Orb(bgOrbEl, { n: small ? 700 : 1100, text: false, rFrac: 0.30 }) : null;
+  if (bgOrb) { vio.observe(bgOrbEl); bgOrb.set({ key: 9, scaleName: 'PENTATONIC MINOR', mode: 1 }); }
+  const bgOn = () => bgOrb && !reduced && isVis(bgOrbEl) && parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ubx-ro') || 1) > 0.02;
   vio.observe($('#heroOrb'));
   const heroMask = maskOf(9, 4);
   heroOrb.set({ key: 9, scaleName: 'PENTATONIC MINOR', mode: 1 }); heroKeys.set({ mask: heroMask, key: 9 });
@@ -44,6 +48,7 @@
     const sung = sungCur + 0.18 * Math.sin(performance.now() / 160);
     const st = { inputMidi: on ? sung : -1, targetNote: on ? n : -1, level: on ? 0.06 + 0.03 * Math.sin(mt * 6) : 0.004, correction: on ? n - sung : 0 };
     heroOrb.set(st); heroKeys.set(st); heroOrb.step(dt); heroKeys.step(dt);
+    if (bgOrb) { bgOrb.set(st); bgOrb.step(dt); }
   }
 
   /* mode curves + screenshots */
@@ -180,7 +185,10 @@
   const setTxt = (el, v) => { if (txtCache.get(el) !== v) { txtCache.set(el, v); el.textContent = v; } };
   function frame(now) {
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); quality(now - last); last = now;
-    if (isVis($('#heroOrb')) && !reduced) { heroStep(dt); heroOrb.draw(); heroKeys.draw(); }
+    const hv = isVis($('#heroOrb')) && !reduced, bv = bgOn();
+    if (hv || bv) heroStep(dt);
+    if (hv) { heroOrb.draw(); heroKeys.draw(); }
+    if (bv) bgOrb.draw();
     if (isVis($('#demoOrb'))) {
       const live = tel && (micStream || voxSrc);
       const t = live ? tel : { inputMidi: -1, targetNote: -1, level: 0.004, correction: 0, detect: tel ? tel.detect : -1, delayMs: 0 };
