@@ -272,3 +272,10 @@ a,a:hover,a:focus,a:active,a:visited,.tl,.tl:hover,.nav .tl,.nav .tl:hover{text-
 
 /* ---------- Keine harten Kanten: Hero-Hintergründe laufen unten weich aus (kein Abschneiden durch overflow:hidden) ---------- */
 .ubx-flow .h-bg,.ubx-flow .h-orb{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 90%);mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 90%)}
+
+/* ---------- Vereinheitlichung 10.12.2026: gleiche Kartenradien, Textgröße und größere Tap-Flächen (Optik unverändert) ---------- */
+:root{--r:22px}
+body{font-size:17px}
+.gh-logo,.ft a,a.tl{position:relative}
+.gh-logo::after,.ft a::after,a.tl::after{content:"";position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+@media (max-width:860px){.gh .ubx-glow{display:none}}
