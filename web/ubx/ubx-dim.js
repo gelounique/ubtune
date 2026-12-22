@@ -1,7 +1,7 @@
 /* UNIQUEBABY · Hintergrund-Ringe je nach sichtbarer Textmenge leicht abdunkeln + minimal blurren */
 (function(){
   'use strict';
-  var root=document.documentElement,last='',busy=0,lo=-1,ring=!!document.querySelector('.ubx-ring--tune,.ubx-ring--master');
+  var root=document.documentElement,last='',busy=0,lo=-1,ring=!!document.querySelector('.ubx-ring--tune,.ubx-ring--master,.ubx-ring--drip');
   var SKIP='.gh,header,footer,nav,.ubx-modal,#ld,.loader,.picker,.bgs,.bgring,.ubx-ring';
   function measure(){
     busy=0;

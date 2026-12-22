@@ -151,6 +151,7 @@ html .ubx-glow>.ubx-beta.ubx-beta svg{color:#f4f4f6!important;fill:currentColor}
 .ubx-glow[data-gl=tune]{--gl:conic-gradient(from var(--ubx-a),#a855f7,#3b82f6,#7dd3fc,#3b82f6,#a855f7);--gf:linear-gradient(160deg,#1f2550,#0f1226)}
 .ubx-glow[data-gl=master]{--gl:conic-gradient(from var(--ubx-a),#81d8d0,#d6fffa,#81d8d0,#3fa89f,#81d8d0);--gf:linear-gradient(160deg,#143734,#0b1816)}
 .ubx-glow[data-gl=open]{--gl:conic-gradient(from var(--ubx-a),rgba(255,182,213,.2) 0deg,#ffb6d5 150deg,#fff 175deg,rgba(255,182,213,.2) 180deg,#ffb6d5 330deg,#fff 355deg,rgba(255,182,213,.2) 360deg);--gf:linear-gradient(160deg,#3a202c,#150e12)}
+.ubx-glow[data-gl=drip]{--gl:conic-gradient(from var(--ubx-a),#2a2fff,#3b6cff,#bfe4ff,#3b6cff,#2a2fff,#3b6cff,#7fd0ff,#3b6cff,#2a2fff);--gf:linear-gradient(160deg,#12236b,#080e2a)}
 .ubx-glow[data-gl=flow]{--gl:conic-gradient(from var(--ubx-a),#3a1cff,#8a2bff,#ff3ec8,#8a2bff,#3a1cff);--gf:linear-gradient(160deg,#2c1466,#110a22)}
 .gh .ubx-glow::before{inset:-4px;border-radius:16px}
 .ubx-glow::before,.ubx-glow::after{transition:filter .4s ease,opacity .4s ease}
@@ -279,3 +280,12 @@ body{font-size:17px}
 .gh-logo,.ft a,a.tl{position:relative}
 .gh-logo::after,.ft a::after,a.tl::after{content:"";position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
 @media (max-width:860px){.gh .ubx-glow{display:none}}
+
+/* ---------- UBDrip: flüssiger, tropfender Ring (ubx-drip.js) ---------- */
+.ubx-ring--drip{left:68%;top:52%;width:min(900px,104vw,88vh);opacity:var(--ubx-ro,1);transition:opacity .9s cubic-bezier(.2,.8,.2,1),filter .7s ease;contain:none}
+.ubx-ring--drip::before{inset:-2% 6% 14%;background:radial-gradient(closest-side,transparent 60%,rgba(59,108,255,.6) 84%,transparent 98%);filter:blur(50px);opacity:.34}
+.ubx-ring--drip canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.72}
+@media (max-width:860px){.ubx-ring--drip{left:72%;top:34%;width:140vw}}
+@media (max-width:980px) and (min-width:861px){.gh-nav{gap:14px;font-size:13.5px}.gh .btn.sm{padding:0 13px}}
+/* Nummern-Tag nie auf volle Breite ziehen */
+.mode-top>.tag{align-self:flex-start}
