@@ -12,7 +12,7 @@
       +'<button type="button" class="ubx-x" data-x aria-label="'+T.close+'">×</button>'
       +'<p class="ubx-eb">'+T.eb+'</p><h2 id="ubxT">'+T.h+'</h2>'
       +'<p class="ubx-sub">'+T.sub+'</p>'
-      +'<label>'+T.app+'<select name="app"><option>UBGrade</option><option>flow</option><option>UBvfx</option><option>UBDrip</option><option>UBTune</option><option>UBMaster</option><option>UBOpen &amp; Convert</option></select></label>'
+      +'<label>'+T.app+'<select name="app"><option>UBGrade</option><option>flow</option><option>UBVFX</option><option>UBDrip</option><option>UBTune</option><option>UBMaster</option><option>UBOpen &amp; Convert</option></select></label>'
       +'<div class="ubx-row"><label>'+T.name+'<input name="name" autocomplete="name" required></label><label>'+T.mail+'<input name="email" type="email" autocomplete="email" required></label></div>'
       +'<label>'+T.os+'<select name="os"><option>Windows</option><option>Mac</option><option>'+T.both.replace('&','&amp;')+'</option></select></label>'
       +'<label><em>'+T.msg+' <span>'+T.opt+'</span></em><textarea name="msg" rows="3" placeholder="'+T.ph+'"></textarea></label>'
