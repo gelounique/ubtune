@@ -5,6 +5,7 @@
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI init;
+    ubmark::fixedTime = 2.0;   // wordmark frozen at a good looking moment
     const juce::String out = argc > 1 ? argv[1] : "/tmp/ubtune.png";
     const juce::String scene = argc > 2 ? argv[2] : "pro";
     const float scale = argc > 3 ? juce::String (argv[3]).getFloatValue() : 2.0f;

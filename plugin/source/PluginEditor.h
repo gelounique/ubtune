@@ -4,6 +4,7 @@
 #include "ui/Theme.h"
 #include "ui/ParticleRing.h"
 #include "ui/PianoKeys.h"
+#include "ui/UBMark.h"
 
 /** Rounded-rectangle button (mode segments, info). White = active. */
 class RectButton : public juce::Component
@@ -100,6 +101,7 @@ public:
     std::function<void()> onClose;
 private:
     juce::Rectangle<int> linkSite, linkUb, linkIg;
+    ubmark::Mark mark { ubmark::Kind::tune };
 };
 
 class UBTuneMain : public juce::Component, private juce::Timer
@@ -134,6 +136,8 @@ private:
     juce::Slider output;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> outputAtt;
     CreditsPanel credits;
+    ubmark::Mark mark { ubmark::Kind::tune };
+    int markFrame = 0;
     juce::Rectangle<int> logoArea, barArea, outputArea, latencyArea;
     juce::Path knobPanel;
     int lastDetectSerial = 0;

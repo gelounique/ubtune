@@ -194,10 +194,11 @@ void CreditsPanel::paint (juce::Graphics& g)
 
     auto ri = r.toNearestInt().reduced (40, 34);
     g.setOpacity (1.0f);
-    g.drawImage (theme::logo(), ri.removeFromTop (58).toFloat(), juce::RectanglePlacement::centred);
-    ri.removeFromTop (8);
-    g.setColour (text); g.setFont (sans (40.0f, 700));
-    g.drawText ("UBTune", ri.removeFromTop (46), juce::Justification::centred);
+    {
+        auto mr = ri.removeFromTop (112).toFloat();
+        const float mh = 100.0f, mw = mark.widthFor (mh);
+        mark.draw (g, mr.getCentreX() - mw * 0.5f, mr.getY() - 2.0f, mh, ubmark::now());
+    }
    #if JUCE_MAC
     const char* fmts = "VERSION " UBTUNE_VERSION_STRING "  ·  VST3 · AU · STANDALONE";
    #else
@@ -354,18 +355,11 @@ void UBTuneMain::paint (juce::Graphics& g)
     // header strip
     g.setColour (juce::Colour (0xff0b0b0d)); g.fillRect (0, 0, W, 52);
     g.setColour (line); g.fillRect (0, 52, W, 1);
-    auto logo = theme::logo();
-    if (logo.isValid())
-    {
-        const float h = 28.0f, w = h * logo.getWidth() / (float) logo.getHeight();
-        g.setOpacity (1.0f);
-        g.drawImage (logo, juce::Rectangle<float> ((float) logoArea.getX(), (float) logoArea.getY() + 4, w, h), juce::RectanglePlacement::centred);
-        const float tx = logoArea.getX() + w + 10.0f;
-        g.setColour (text); g.setFont (sans (22.0f, 700));
-        g.drawText ("UBTune", juce::Rectangle<float> (tx, (float) logoArea.getY() + 1, 140, 24), juce::Justification::centredLeft);
-        g.setColour (dim); g.setFont (mono (9.0f));
-        g.drawText (U ("BY UNIQUE & MBEZZA  ·  v" UBTUNE_VERSION_STRING), juce::Rectangle<float> (tx + 1, (float) logoArea.getY() + 24, 220, 12), juce::Justification::centredLeft);
-    }
+    // animated UBtune wordmark (small, top left) + credits line
+    mark.draw (g, (float) logoArea.getX() - 5.0f, 6.0f, 42.0f, ubmark::now());
+    g.setColour (dim); g.setFont (mono (9.0f));
+    g.drawText (U ("BY UNIQUE & MBEZZA"), juce::Rectangle<float> (logoArea.getX() + 124.0f, 15.0f, 150, 11), juce::Justification::centredLeft);
+    g.drawText (U ("v" UBTUNE_VERSION_STRING), juce::Rectangle<float> (logoArea.getX() + 124.0f, 27.0f, 150, 11), juce::Justification::centredLeft);
     {
         const int segW = 390, segX = (W - segW) / 2;
         auto r = juce::Rectangle<float> ((float) segX, 7.0f, (float) segW, 38.0f);
@@ -484,6 +478,7 @@ void UBTuneMain::timerCallback()
     tick (dt);
     ring.repaint();
     piano.repaint();
+    if ((++markFrame & 1) == 0) { if (credits.isVisible()) credits.repaint(); else repaint (logoArea.getX() - 6, 0, 130, 52); }
     if (((int) (now * 4.0)) % 2 == 0) repaint (latencyArea);
     if (proc.engine.tDetectProgress.load() >= 0.0f) detectBtn.repaint();
 }
