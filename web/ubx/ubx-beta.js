@@ -12,7 +12,7 @@
       +'<button type="button" class="ubx-x" data-x aria-label="'+T.close+'">×</button>'
       +'<p class="ubx-eb">'+T.eb+'</p><h2 id="ubxT">'+T.h+'</h2>'
       +'<p class="ubx-sub">'+T.sub+'</p>'
-      +'<label>'+T.app+'<select name="app"><option>UBGrade</option><option>flow</option><option>UBDrip</option><option>UBTune</option><option>UBMaster</option><option>UBOpen &amp; Convert</option></select></label>'
+      +'<label>'+T.app+'<select name="app"><option>UBGrade</option><option>flow</option><option>UBvfx</option><option>UBDrip</option><option>UBTune</option><option>UBMaster</option><option>UBOpen &amp; Convert</option></select></label>'
       +'<div class="ubx-row"><label>'+T.name+'<input name="name" autocomplete="name" required></label><label>'+T.mail+'<input name="email" type="email" autocomplete="email" required></label></div>'
       +'<label>'+T.os+'<select name="os"><option>Windows</option><option>Mac</option><option>'+T.both.replace('&','&amp;')+'</option></select></label>'
       +'<label><em>'+T.msg+' <span>'+T.opt+'</span></em><textarea name="msg" rows="3" placeholder="'+T.ph+'"></textarea></label>'
@@ -56,8 +56,8 @@
   });
   if(location.hash==='#beta-anfragen')addEventListener('load',function(){open()});
   function theme(a){a=(a||'').toLowerCase();var h=location.hostname;
-    if(/grade/.test(a))return'grade';if(/drip/.test(a))return'drip';if(/tune/.test(a))return'tune';if(/master/.test(a))return'master';if(/open/.test(a))return'open';if(/flow/.test(a))return'flow';
-    return /ubgrade/.test(h)?'grade':/ubdrip/.test(h)?'drip':/ubtune/.test(h)?'tune':/ubmaster/.test(h)?'master':/ubopen/.test(h)?'open':/flow/.test(h)?'flow':'grade'}
+    if(/grade/.test(a))return'grade';if(/vfx/.test(a))return'vfx';if(/drip/.test(a))return'drip';if(/tune/.test(a))return'tune';if(/master/.test(a))return'master';if(/open/.test(a))return'open';if(/flow/.test(a))return'flow';
+    return /ubgrade/.test(h)?'grade':/ubvfx/.test(h)?'vfx':/ubdrip/.test(h)?'drip':/ubtune/.test(h)?'tune':/ubmaster/.test(h)?'master':/ubopen/.test(h)?'open':/flow/.test(h)?'flow':'grade'}
   function glow(){[].slice.call(document.querySelectorAll('.ubx-beta')).forEach(function(b){
     var p=b.parentNode;if(!p||(p.classList&&p.classList.contains('ubx-glow')))return;
     var w=document.createElement('span');w.className='ubx-glow';w.setAttribute('data-gl',theme(b.getAttribute('data-app')));p.insertBefore(w,b);w.appendChild(b)})}
