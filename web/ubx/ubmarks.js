@@ -77,10 +77,10 @@ var M={
   /* Das Wort IST die Wellenform: jeder Streifen wird lauter, am Limiter ist Schluss */
   word:function(g,W,t){var s=this,L=P.master.L,CE=s.CE,n=Math.min(3,PX*2),ww=W+20,i,x;
    if(!s.w||s.n!==n){s.n=n;var o=s.w=document.createElement('canvas');o.width=Math.ceil(ww*n);o.height=Math.ceil(250*n);var h=o.getContext('2d');h.scale(n,n);h.transform(1,0,.2,1,-.2*BL+4,0);h.fillStyle='#81d8d0';h.fill(P.master.all)}
-   var p=Math.max(13,4/PX),gp=Math.max(1.9,.55/PX),bt=(t%2.6)/2.6,hd=-.75+2.5*bt,tl=L[3];
+   var p=Math.max(13,4/PX),gp=Math.max(1.9,.55/PX),bt=(t%2.9)/2.9,hd=-.95+2.9*bt,tl=L[3];
    var vv=s.v||(s.v=document.createElement('canvas'));vv.width=s.w.width;vv.height=s.w.height;var vg=vv.getContext('2d'),pp=Math.max(1,Math.round(p*n));p=pp/n;var gw=Math.max(1,Math.round(gp*n)),bw=pp-gw;gp=gw/n;
    g.save();g.transform(1,0,-.2,1,.2*BL-4,0);
-   for(x=0,i=0;x<ww;x+=p,i++){var m=(x+p/2)/ww,d=(m-hd)/.27,e=Math.exp(-d*d),v=.9+.12*Math.sin(t*3.1+m*15)+.05*Math.sin(t*5.7-m*27)+e*.58,
+   for(x=0,i=0;x<ww;x+=p,i++){var m=(x+p/2)/ww,d=(m-hd)/.36,e=Math.exp(-d*d),v=.9+.12*Math.sin(t*3.1+m*15)+.05*Math.sin(t*5.7-m*27)+e*.58,
      cap=(BL-CE-4)/(BL-73),over=clamp((v-cap)/.25,0,1),S=Math.max(.8,Math.min(v,cap));
     var X=73*n,yt=(BL-(BL-73)*S)*n;vg.drawImage(s.w,i*pp,X,bw,vv.height-X,i*pp,yt,bw,(vv.height-X)*S);if(x>tl.x0-20&&x<tl.x1+40){var ah=Math.min(X,(yt-CE*n)*73/53);vg.drawImage(s.w,i*pp,0,bw,X+1,i*pp,yt-ah,bw,ah+1)};
     if(over>0&&x<W-30){g.globalAlpha=over;g.fillStyle='#fff';g.fillRect(x,CE-15,p-gp,Math.max(6,1.1/PX));g.globalAlpha=1}}
@@ -100,14 +100,14 @@ function width(n){return PAD*2+UBW+gapOf(n)+P[n].w+M[n].extra}
 
 var PX=1; /* Pixel pro Einheit: klein = weniger, dafür kräftigere Details */
 function render(g,n,t,c){PX=c.k||1;
- var m=M[n],W=P[n].w,L=P[n].L,i,f,cw=g.canvas.width,ch=g.canvas.height,T=g.getTransform();
+ var m=M[n],W=P[n].w,L=P[n].L,i,f,cw=g.canvas.width,ch=g.canvas.height;
  /* 1) Wort in eigenen Puffer */
  var B=c.buf||(c.buf=document.createElement('canvas'));if(B.width!==cw||B.height!==ch){B.width=cw;B.height=ch}
- var b=B.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,cw,ch);b.setTransform(T);b.translate(PAD+UBW+gapOf(n),TOP);
+ var b=B.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,cw,ch);b.setTransform(PX,0,0,PX,0,0);b.translate(PAD+UBW+gapOf(n),TOP);
  if(m.own)m.word(b,W,t);else{
   f=m.fill(b,W,t);if(m.under)m.under(b,W,t,f);
   var clip=new Path2D();
-  for(i=0;i<L.length;i++){if(m.solid===2&&i===2||m.solid==='o'&&i===0)continue;var hy=m.hop?m.hop(L[i],W,t):0;b.save();b.translate(0,hy);b.fillStyle=f;b.fill(L[i].p);b.restore();clip.addPath(L[i].p,{a:1,b:0,c:0,d:1,e:0,f:hy})}
+  for(i=0;i<L.length;i++){if(m.solid===2&&i===2||m.solid==='o'&&i===0)continue;var hy=m.hop?m.hop(L[i],W,t):0;b.save();b.translate(0,hy);b.fillStyle=f;b.fill(L[i].p);b.restore();if(hy){try{clip.addPath(L[i].p,new DOMMatrix([1,0,0,1,0,hy]))}catch(e){clip.addPath(L[i].p)}}else clip.addPath(L[i].p)}
   b.save();b.clip(clip);if(m.inside)m.inside(b,W,t);
   b.fillStyle=lin(b,0,0,0,150,[0,'rgba(255,255,255,'+(m.gloss||.34)+')',1,'rgba(255,255,255,0)']);b.fillRect(-20,-20,W+40,180);
   var sx=((t*.24)%1)*(W+900)-450;b.fillStyle=lin(b,sx-170,0,sx+170,0,[0,'rgba(255,255,255,0)',.5,'rgba(255,255,255,.42)',1,'rgba(255,255,255,0)']);b.fillRect(-60,-20,W+160,380);b.restore();
@@ -124,14 +124,19 @@ function render(g,n,t,c){PX=c.k||1;
  g.save();g.translate(PAD,TOP+BL-UBH+1);g.scale(UBH/200,UBH/200);g.fillStyle=lin(g,0,0,0,200,[0,m.ub[0],.35,m.ub[0],1,m.ub[1]]);g.fill(P.ub.p);g.restore();
  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(B,0,0);g.restore();
 }
-function Mark(cv){this.cv=cv;this.n=cv.getAttribute('data-ubmark');this.g=cv.getContext('2d');this.vis=true;this.o=+cv.getAttribute('data-t')||0;cv.style.aspectRatio=width(this.n)+' / '+H}
+var NOAR=!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1'));
+function Mark(cv){this.cv=cv;this.n=cv.getAttribute('data-ubmark');this.g=cv.getContext('2d');this.vis=true;this.o=+cv.getAttribute('data-t')||0;if(NOAR)cv.style.width=Math.round(cv.clientHeight*width(this.n)/H)+'px';else cv.style.aspectRatio=width(this.n)+' / '+H}
 Mark.prototype.draw=function(t){var h=this.cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!h)return;var ph=Math.round(h*d),k=ph/H,pw=Math.round(width(this.n)*k);if(this.cv.height!==ph||this.cv.width!==pw){this.cv.height=ph;this.cv.width=pw}
  var g=this.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pw,ph);g.setTransform(k,0,0,k,0,0);this.k=k;render(g,this.n,t+this.o,this)};
-function init(){var all=[].slice.call(document.querySelectorAll('canvas[data-ubmark]')).map(function(c){return new Mark(c)});
- if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){all.forEach(function(m){if(m.cv===x.target)m.vis=x.isIntersecting})})},{rootMargin:'80px'});all.forEach(function(m){io.observe(m.cv)})}
+var all=[],io=null;
+/* scan(): auch Canvas aufnehmen, die erst später ins Dokument kommen (Dialoge, Panels) */
+function scan(root){[].slice.call((root||document).querySelectorAll('canvas[data-ubmark]')).forEach(function(c){if(c.__ubm)return;var m=c.__ubm=new Mark(c);all.push(m);if(io)io.observe(c);m.draw(performance.now()/1000)})}
+function init(){
+ if('IntersectionObserver'in window)io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.target.__ubm)x.target.__ubm.vis=x.isIntersecting})},{rootMargin:'80px'});
  function still(){all.forEach(function(m){m.draw(1.1)})}
+ window.UBMarks={all:all,scan:scan,draw:function(t){all.forEach(function(m){m.draw(t)})},render:render,width:width,H:H};
+ scan();
  addEventListener('resize',function(){if(RED.matches)still()});
- var last=-99;(function f(ms){requestAnimationFrame(f);if(RED.matches){if(last!==-1){last=-1;still()}return}if(ms-last<22||document.hidden||window.UBMARK_STOP)return;last=ms;all.forEach(function(m){if(m.vis)m.draw(ms/1000)})})(0);
- window.UBMarks={all:all,draw:function(t){all.forEach(function(m){m.draw(t)})},render:render,width:width,H:H};}
+ var last=-99;(function f(ms){requestAnimationFrame(f);if(RED.matches){if(last!==-1){last=-1;still()}return}if(ms-last<22||document.hidden||window.UBMARK_STOP)return;last=ms;for(var i=all.length;i--;){var m=all[i];if(!m.cv.isConnected){if(io)io.unobserve(m.cv);m.cv.__ubm=null;all.splice(i,1);continue}if(m.vis)m.draw(ms/1000)}})(0)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
