@@ -298,3 +298,14 @@ body{font-size:17px}
 /* 8 Links im Header: zwischen Handy-Menü und Desktop enger */
 @media (max-width:1100px) and (min-width:861px){.gh-nav{gap:14px}.gh-r{gap:14px}}
 @media (max-width:980px) and (min-width:861px){.gh-nav{gap:11px;font-size:13px}.gh .btn.sm{padding:0 12px;font-size:13.5px!important}}
+
+/* === UB-Schriftzug oben in der Ecke (seit 25.12.2026) === */
+.gh .gh-mark{display:block;margin-left:-9px;border-radius:9px}
+.gh .gh-mark canvas{display:block;height:58px;width:auto}
+.gh .gh-mark::after{left:6px;right:6px;top:6px;bottom:6px}
+.gh .gh-l{gap:6px}
+.gh .gh-tag{display:flex;font-size:0;gap:0}.gh .gh-tag::before{content:none}
+.gh .gh-tag .t{font-size:11px}
+@media (max-width:1240px) and (min-width:861px){.gh .gh-tag{display:none}}
+@media (max-width:1100px){.gh .gh-mark canvas{height:52px}}
+@media (max-width:374px){.gh .gh-tag{display:none}}
