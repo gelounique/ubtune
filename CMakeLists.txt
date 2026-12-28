@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.22)
 
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
-project(UBTune VERSION 1.1.4 LANGUAGES C CXX)
+project(UBTune VERSION 1.1.5 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Windows: C++-Laufzeit fest einbauen. Sonst laedt das Plugin nur auf PCs, auf denen zufaellig das
+# "Visual C++ Redistributable" installiert ist (VCRUNTIME140_1.dll / MSVCP140.dll fehlen -> DAW findet es nicht).
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "" FORCE)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 # ---- JUCE: local checkout (-DJUCE_PATH=...) or fetched from GitHub ----

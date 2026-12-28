@@ -2,11 +2,13 @@ UBTune — by unique & Mbezza (Gelo Santino Mares · Meron Negash)
 https://ubtune.uniquebaby.de
 
 INSTALLIEREN
-1. „UBTune Installer.pkg“ mit RECHTSKLICK › „Öffnen“ starten
-   (macOS warnt, weil der Installer nicht über den App Store kommt).
-   Falls blockiert: Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“.
-2. Durchklicken – unter „Anpassen“ kannst du VST3 / AU / App einzeln wählen.
-3. DAW neu starten bzw. Plugins neu scannen.
+1. „UBTune Installer.pkg“ doppelklicken. macOS blockt beim ersten Mal, weil der Installer
+   (noch) nicht bei Apple beglaubigt ist. Auf „Fertig“ klicken, NICHT „In den Papierkorb“.
+2. Systemeinstellungen › Datenschutz & Sicherheit › ganz nach unten scrollen ›
+   „Dennoch öffnen“ › Passwort eingeben.
+   (Nur bis macOS 14 geht auch: Rechtsklick auf die Datei › Öffnen.)
+3. Durchklicken – unter „Anpassen“ kannst du VST3 / AU / App einzeln wählen.
+4. DAW komplett schließen, neu starten und Plugins neu scannen.
 
 WO FINDE ICH UBTUNE?
 - Logic Pro / GarageBand: Audio-FX › Audio Units › UNIQUEBABY › UBTune
@@ -15,4 +17,8 @@ WO FINDE ICH UBTUNE?
 - Standalone: Programme › UBTune (Mikrofon erlauben)
 
 DEINSTALLIEREN
-„UBTune deinstallieren.command“ doppelklicken (bzw. Rechtsklick › Öffnen).
+„UBTune deinstallieren.command“ doppelklicken. Blockt macOS, genauso freigeben wie oben in Schritt 2.
+
+KLAPPT WAS NICHT?
+- Plugin taucht nicht auf: DAW ganz beenden, neu starten, Plugins neu scannen lassen.
+- Support: support@uniquebaby.de

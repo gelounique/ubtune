@@ -33,6 +33,10 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 CloseApplications=yes
+; DAWs halten die .vst3 geladen -> Setup erkennt das und bietet an, sie zu schliessen
+CloseApplicationsFilter=*.exe,*.dll,*.vst3,*.chm
+RestartApplications=no
+MinVersion=10.0
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany=UNIQUEBABY
 VersionInfoDescription=UBTune Setup
@@ -65,7 +69,7 @@ Name: "app"; Description: "{cm:CompApp}"; Types: full
 Name: "desktopicon"; Description: "{cm:Desktop}"; Components: app; Flags: unchecked
 
 [Files]
-Source: "{#BuildDir}\VST3\UBTune.vst3\*"; DestDir: "{commoncf64}\VST3\UBTune.vst3"; Components: vst3; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#BuildDir}\VST3\UBTune.vst3\*"; DestDir: "{commoncf64}\VST3\UBTune.vst3"; Components: vst3; Flags: ignoreversion recursesubdirs createallsubdirs restartreplace uninsrestartdelete
 Source: "{#BuildDir}\Standalone\UBTune.exe"; DestDir: "{app}"; Components: app; Flags: ignoreversion
 Source: "..\..\branding\UBTune.ico"; DestDir: "{app}"; Flags: ignoreversion
 

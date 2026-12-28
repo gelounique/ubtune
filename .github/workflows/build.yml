@@ -22,6 +22,15 @@ jobs:
         run: cmake -S . -B build -A x64
       - name: Build (VST3 + Standalone)
         run: cmake --build build --config Release --parallel 4 --target UBTune_VST3 UBTune_Standalone
+      - name: Laeuft ohne Visual-C++-Paket (keine VC-Laufzeit-DLLs noetig)
+        shell: pwsh
+        run: |
+          foreach ($f in 'VST3/UBTune.vst3/Contents/x86_64-win/UBTune.vst3','Standalone/UBTune.exe') {
+            $t = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("build/UBTune_artefacts/Release/$f"))
+            $m = [regex]::Matches($t, '(?i)\b(vcruntime140(_1)?|msvcp140(_\d)?|vcomp140|concrt140)\.dll') | % Value | sort -Unique
+            if ($m) { throw "$f braucht $($m -join ', ') - laeuft nicht auf jedem PC" }
+            Write-Host "$f ok"
+          }
       - name: pluginval
         shell: pwsh
         run: |
