@@ -52,4 +52,4 @@ cmake --build build --config Release
 ```
 CI: `.github/workflows/build.yml` baut Windows + macOS, prüft mit pluginval (Level 7) + auval, packt die Installer und veröffentlicht automatisch das Release `v<Version aus CMakeLists.txt>`. Version hochzählen → neues Release.
 
-© 2026 unique & Mbezza · UNIQUEBABY — alle Rechte vorbehalten.
+© 2027 unique & Mbezza · UNIQUEBABY — alle Rechte vorbehalten.
